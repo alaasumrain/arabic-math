@@ -1,0 +1,15 @@
+/* Opt in on a paragraph or section. Preserve explicitly directed formulas. */
+.arabic-math .katex:not([dir]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Keep wide display equations reachable on phones. */
+.arabic-math .katex-display {
+  direction: ltr;
+  overflow-x: auto;
+  padding-block: .25em;
+}
+.arabic-math .katex-display > .katex:not([dir]) {
+  min-width: max-content;
+}

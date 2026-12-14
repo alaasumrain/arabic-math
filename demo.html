@@ -7,13 +7,18 @@
 <link rel="stylesheet" href="node_modules/@fontsource/vazirmatn/arabic-400.css">
 <link rel="stylesheet" href="math.css">
 <style>
-body{background:#f5f4ed;color:#153a38;font:1rem/1.6 system-ui,Vazirmatn,sans-serif;margin:7vh auto;padding:0 5%;max-width:680px}
+body{background:#f5f4ed;color:#153a38;font:1rem/1.6 system-ui,Vazirmatn,sans-serif;margin:3vh auto;padding:0 5%;max-width:680px}
 section,input,button{background:white;border:1px solid #cbd9d0;border-radius:12px;padding:1rem;margin:.5rem 0}
 input{display:block;width:100%;box-sizing:border-box;font:1.1rem monospace,Vazirmatn}
 button{color:white;background:#006659;cursor:pointer}
 p{font-size:1.25rem}h2{font-size:1rem;margin:0}output{color:#a12020}
+a{color:#006659} h1{margin:0} header{display:flex;align-items:center;justify-content:space-between}
+section{overflow-x:auto}section.arabic-math{border:2px solid #006659}
+section p{margin:.65rem 0} output{display:block}
+small{display:block}button:focus-visible,input:focus-visible{outline:3px solid #c76518}
 </style>
-<h1>Arabic Math</h1>
+<header><h1>Arabic Math</h1><a href="https://github.com/alaasumrain/arabic-math">GitHub ↗</a></header>
+<p lang="ar" dir="rtl">هل يظهر المتغيّر على يسار المعادلة؟ قارن بين المثالين.</p>
 <label>Enter a left-to-right TeX expression
 <input value="x + 2 = 9" maxlength="400" dir="ltr"></label>
 <button id="digits">Arabic digits</button>
@@ -22,6 +27,8 @@ p{font-size:1.25rem}h2{font-size:1rem;margin:0}output{color:#a12020}
 <output role="alert"></output>
 <section><h2>KaTeX alone</h2><p dir="rtl" lang="ar">حلّ المعادلة <span></span> ثم تحقق من الحل.</p></section>
 <section class="arabic-math"><h2>With Arabic Math</h2><p dir="rtl" lang="ar">حلّ المعادلة <span></span> ثم تحقق من الحل.</p></section>
+<small>Only the second example converts Arabic digits and isolates the equation. Your input stays in this tab.</small>
+<nav><a href="https://github.com/alaasumrain/arabic-math#use-with-katex">Use in your app</a> · <a href="https://github.com/alaasumrain/arabic-math/issues/new">Report a rendering problem</a></nav>
 <script src="node_modules/katex/dist/katex.min.js"></script>
 <script type="module">
 import {asciiDigits} from './digits.js';
