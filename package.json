@@ -1,0 +1,11 @@
+{
+  "name": "@alaasumrain/arabic-math",
+  "description": "Keep Western KaTeX formulas in reading order inside Arabic text",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {".": "./digits.js", "./math.css": "./math.css"},
+  "files": ["digits.js", "math.css"],
+  "scripts": {"test": "node --test test.mjs"},
+  "devDependencies": {"katex": "0.16.47", "playwright": "1.58.2", "@fontsource/vazirmatn": "^5.0.0"}
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic Math · KaTeX reading order</title>
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="node_modules/@fontsource/vazirmatn/arabic-400.css">
+<link rel="stylesheet" href="math.css">
+<style>
+body{background:#f5f4ed;color:#153a38;font:1rem/1.6 system-ui,Vazirmatn,sans-serif;margin:7vh auto;padding:0 5%;max-width:680px}
+section,input,button{background:white;border:1px solid #cbd9d0;border-radius:12px;padding:1rem;margin:.5rem 0}
+input{display:block;width:100%;box-sizing:border-box;font:1.1rem monospace,Vazirmatn}
+button{color:white;background:#006659;cursor:pointer}
+p{font-size:1.25rem}h2{font-size:1rem;margin:0}output{color:#a12020}
+</style>
+<h1>Arabic Math</h1>
+<label>Enter a left-to-right TeX expression
+<input value="x + 2 = 9" maxlength="400" dir="ltr"></label>
+<button id="digits">Arabic digits</button>
+<button id="long">Wide display</button>
+<button id="reset">Reset</button>
+<output role="alert"></output>
+<section><h2>KaTeX alone</h2><p dir="rtl" lang="ar">حلّ المعادلة <span></span> ثم تحقق من الحل.</p></section>
+<section class="arabic-math"><h2>With Arabic Math</h2><p dir="rtl" lang="ar">حلّ المعادلة <span></span> ثم تحقق من الحل.</p></section>
+<script src="node_modules/katex/dist/katex.min.js"></script>
+<script type="module">
+import {asciiDigits} from './digits.js';
+const input = document.querySelector('input');
+const error = document.querySelector('output');
+function render(displayMode=false) {
+  error.textContent='';
+  document.querySelectorAll('p > span').forEach((target,i)=>{
+    target.replaceChildren();
+    try {
+      katex.render(i ? asciiDigits(input.value) : input.value,target,
+        {displayMode,trust:false,maxExpand:200,maxSize:10,strict:'ignore'});
+    } catch {error.textContent='Check your TeX expression.'}
+  });
+}
+input.oninput=()=>render();
+for(const [id,value] of Object.entries({digits:'x + ١٢ = ۲۴',long:'x + '.repeat(16)+'1 = 33',reset:input.value})){
+  document.getElementById(id).onclick=()=>{input.value=value;render(id==='long')};
+}
+render();
+</script>
+</html>
